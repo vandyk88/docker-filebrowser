@@ -1,0 +1,15 @@
+version: "3"
+services:
+  filebrowser:
+    image: hurlenko/filebrowser
+    user: "${UID}:${GID}"
+    ports:
+      - 4443:8080
+    volumes:
+      - /home/vandyk/compartido:/data/compartido # ruta del directorio a compartir  
+      - /home/vandyk:/data/server_home #
+      - /home/vandyk/docker/filebrowser/config:/config # archivo de configuracion 
+      # estrucrura = ruta:/data/nombre 
+    environment:
+      - FB_BASEURL=/filebrowser
+    restart: always
